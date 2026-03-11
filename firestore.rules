@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isSignedIn() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isSignedIn() && 
+                       request.auth.uid == userId &&
+                       request.resource.data.keys().hasAll(['email', 'displayName']) &&
+                       request.resource.data.isAdmin == false;
+      allow update: if isOwner(userId) && 
+                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin']);
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+    
+    // Products collection
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // Orders collection - ✅ FIXED
+    match /orders/{orderId} {
+      // ✅ Allow signed-in users to read orders (query will filter by userId in app code)
+      allow read: if isSignedIn();
+      
+      // Allow webhook to create orders (no auth required)
+      allow create: if true;
+      
+      // Only admins can update orders
+      allow update: if isAdmin();
+      
+      allow delete: if false;
+    }
+    
+    // Banners collection
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // Newsletter collection
+    match /newsletter/{subscriberId} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll(['email', 'subscribedAt', 'status']) &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$') &&
+                       request.resource.data.status == 'active';
+      allow update, delete: if isAdmin();
+    }
+    
+    // Analytics collection
+    match /analytics/{document=**} {
+      allow read, write: if isAdmin();
+    }
+    
+    // Deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

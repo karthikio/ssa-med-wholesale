@@ -1,0 +1,63 @@
+.location-badge-container {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: #E8F5E9;
+  border: 1px solid #81C784;
+  border-radius: 10px;
+}
+
+.location-badge-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #2E7D32;
+  font-size: 14px;
+}
+
+.location-badge-content svg {
+  flex-shrink: 0;
+  color: #4A7C59;
+}
+
+.location-text {
+  font-weight: 500;
+}
+
+.location-separator {
+  color: #81C784;
+}
+
+.shipping-cost-badge {
+  font-weight: 700;
+}
+
+.location-change-btn {
+  margin-left: auto;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid #4A7C59;
+  color: #4A7C59;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.location-change-btn:hover {
+  background: #4A7C59;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .location-badge-content {
+    font-size: 13px;
+  }
+
+  .location-change-btn {
+    width: 100%;
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}

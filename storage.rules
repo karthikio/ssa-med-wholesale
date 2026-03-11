@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+             firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // All files under any path
+    match /{allPaths=**} {
+      // Anyone can read/view files
+      allow read: if true;
+      
+      // Only admins can upload, update, or delete files
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,296 @@
+.location-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.location-modal-content {
+  background: white;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.location-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.location-modal-close:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.location-modal-header {
+  text-align: center;
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.location-modal-header svg {
+  color: #4A7C59;
+  margin-bottom: 12px;
+}
+
+.location-modal-header h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #2C3E50;
+}
+
+.location-modal-header p {
+  margin: 0;
+  color: #7F8C8D;
+  font-size: 14px;
+}
+
+.location-modal-body {
+  padding: 32px;
+}
+
+.postcode-input-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #2C3E50;
+  font-size: 14px;
+}
+
+.postcode-input-wrapper {
+  display: flex;
+  gap: 12px;
+}
+
+.postcode-input-wrapper input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.postcode-input-wrapper input:focus {
+  outline: none;
+  border-color: #4A7C59;
+}
+
+.postcode-input-wrapper input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.btn-check-postcode {
+  padding: 12px 24px;
+  background: #4A7C59;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-check-postcode:hover:not(:disabled) {
+  background: #3d6849;
+  transform: translateY(-1px);
+}
+
+.btn-check-postcode:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.location-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  color: #95A5A6;
+  font-size: 14px;
+}
+
+.location-divider::before,
+.location-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.btn-use-location {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  border: 2px solid #4A7C59;
+  color: #4A7C59;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-use-location:hover:not(:disabled) {
+  background: #f0f7f3;
+  transform: translateY(-1px);
+}
+
+.btn-use-location:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.location-error {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #FFEBEE;
+  border: 1px solid #FFCDD2;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #C62828;
+  font-size: 14px;
+}
+
+.location-error svg {
+  flex-shrink: 0;
+}
+
+.location-result {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  gap: 16px;
+  animation: resultFadeIn 0.3s ease;
+}
+
+@keyframes resultFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.location-result.available {
+  background: #E8F5E9;
+  border: 2px solid #81C784;
+  color: #2E7D32;
+}
+
+.location-result.unavailable {
+  background: #FFEBEE;
+  border: 2px solid #E57373;
+  color: #C62828;
+}
+
+.location-result svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.result-content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.result-content p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.shipping-cost {
+  font-weight: 700;
+  font-size: 16px !important;
+  margin-top: 8px !important;
+}
+
+.location-modal-footer {
+  padding: 20px 32px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  border-radius: 0 0 16px 16px;
+}
+
+.delivery-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #7F8C8D;
+  font-size: 13px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .location-modal-content {
+    margin: 0;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .location-modal-header,
+  .location-modal-body,
+  .location-modal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
