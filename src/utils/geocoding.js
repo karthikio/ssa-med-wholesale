@@ -3,9 +3,9 @@
  * @param {string} postcode - Postcode to validate
  * @returns {boolean} True if valid
  */
-export const validateAustralianPostcode = (postcode) => {
+export const validateIndianPostcode = (postcode) => {
   const cleaned = postcode.replace(/\s/g, '');
-  return /^\d{4}$/.test(cleaned);
+  return /^[1-9][0-9]{5}$/.test(cleaned);
 };
 
 /**
@@ -15,7 +15,7 @@ export const validateAustralianPostcode = (postcode) => {
  */
 export const getCoordinatesFromPostcode = async (postcode) => {
   if (!validateIndianPostcode(postcode)) {
-    throw new Error('Invalid postcode format. Must be 4 digits.');
+    throw new Error('Invalid postcode format. Must be a 6-digit Indian PIN code.');
   }
 
   try {

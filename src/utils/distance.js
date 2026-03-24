@@ -1,7 +1,7 @@
 // Store location coordinates
 export const STORE_LOCATION = {
-  lat: -37.8745144,
-  lng: 144.7392084,
+  lat: 9.9252,
+  lng: 78.1198,
   name: 'SRI SARATHAA AGENCIES'
 };
 

@@ -552,7 +552,7 @@ exports.createCheckoutSession = onRequest(
 
         const lineItems = items.map(item => ({
           price_data: {
-            currency: 'aud',
+            currency: 'inr',
             product_data: {
               name: item.price_data.product_data.name,
               description: item.price_data.product_data.description,

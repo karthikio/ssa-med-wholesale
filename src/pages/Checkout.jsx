@@ -161,9 +161,9 @@ const Checkout = () => {
     if (!formData.city.trim()) newErrors.city = 'City is required';
     if (!formData.state.trim()) newErrors.state = 'State is required';
     if (!formData.postcode.trim()) {
-      newErrors.postcode = 'Postcode is required';
-    } else if (!/^\d{4}$/.test(formData.postcode)) {
-      newErrors.postcode = 'Postcode must be 4 digits';
+      newErrors.postcode = 'PIN code is required';
+    } else if (!/^[1-9][0-9]{5}$/.test(formData.postcode)) {
+      newErrors.postcode = 'PIN code must be a 6-digit Indian PIN code';
     }
 
     setErrors(newErrors);
@@ -250,7 +250,7 @@ const Checkout = () => {
       const lineItems = [
         ...cartItems.map(item => ({
           price_data: {
-            currency: 'aud',
+            currency: 'inr',
             product_data: {
               name: item.productData.name,
               description: item.productData.category || 'Product',
@@ -266,7 +266,7 @@ const Checkout = () => {
           ? [
             {
               price_data: {
-                currency: 'aud',
+                currency: 'inr',
                 product_data: {
                   name: 'Shipping',
                 },
@@ -280,7 +280,7 @@ const Checkout = () => {
 
       // Call the function directly via HTTP
       const response = await fetch(
-        `https://australia-southeast1-product-scarlet.cloudfunctions.net/createCheckoutSession`,
+        `https://australia-southeast1-ssa-medical.cloudfunctions.net/createCheckoutSession`,
         {
           method: 'POST',
           headers: {
@@ -438,20 +438,20 @@ const Checkout = () => {
                       className={errors.state ? 'error' : ''}
                     >
                       <option value="">Select State</option>
-                      <option value="VIC">Victoria</option>
+                      <option value="VIC">Tamil Nadu</option>
                     </select>
                     {errors.state && <span className="error-message">{errors.state}</span>}
                   </div>
 
                   <div className="form-group">
-                    <label>Postcode *</label>
+                    <label>PIN Code *</label>
                     <input
                       type="text"
                       name="postcode"
                       value={formData.postcode}
                       onChange={handleInputChange}
-                      placeholder="3000"
-                      maxLength="4"
+                      placeholder="600001"
+                      maxLength="6"
                       className={errors.postcode ? 'error' : ''}
                     />
                     {errors.postcode && <span className="error-message">{errors.postcode}</span>}
@@ -507,7 +507,7 @@ const Checkout = () => {
                 className="btn-place-order"
                 disabled={processing}
               >
-                {processing ? 'Processing...' : `Proceed to Payment - $${calculateTotal().toFixed(2)}`}
+                {processing ? 'Processing...' : `Proceed to Payment - Rs ${calculateTotal().toFixed(2)}`}
               </button>
             </form>
           </div>
@@ -535,7 +535,7 @@ const Checkout = () => {
                       </div>
                       <div className="summary-item-details">
                         <h4>{item.productData.name}</h4>
-                        <p>${parseFloat(item.productData.price).toFixed(2)} × {item.quantity}</p>
+                        <p>Rs {parseFloat(item.productData.price).toFixed(2)} x {item.quantity}</p>
                       </div>
                       <div className="summary-item-total">
                         ${(parseFloat(item.productData.price) * item.quantity).toFixed(2)}
@@ -554,7 +554,7 @@ const Checkout = () => {
                 </div>
                 <div className="summary-row">
                   <span>Shipping</span>
-                  <span>{calculateShipping() === 0 ? 'FREE' : `$${calculateShipping().toFixed(2)}`}</span>
+                  <span>{calculateShipping() === 0 ? 'FREE' : `Rs ${calculateShipping().toFixed(2)}`}</span>
                 </div>
               </div>
 
@@ -562,7 +562,7 @@ const Checkout = () => {
 
               <div className="summary-total">
                 <span>Total</span>
-                <span>${calculateTotal().toFixed(2)}</span>
+                <span>Rs {calculateTotal().toFixed(2)}</span>
               </div>
 
               {calculateSubtotal() >= 300 && (

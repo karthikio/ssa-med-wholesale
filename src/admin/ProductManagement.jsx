@@ -511,7 +511,7 @@ const ProductManagement = () => {
                     <p className="scientific-name">{product.scientificName}</p>
                   )}
                   <div className="product-meta">
-                    <span className="price-tag">${parseFloat(product.price).toFixed(2)}</span>
+                    <span className="price-tag">Rs {parseFloat(product.price).toFixed(2)}</span>
                     <span className="stock-info">Stock: {product.stock}</span>
                   </div>
                   <span className="category-tag">{categoryLabels[product.category]}</span>
@@ -618,7 +618,7 @@ const ProductManagement = () => {
 
                     <div className="form-row">
                       <div className="form-group">
-                        <label>Price ($) *</label>
+                        <label>Price (Rs) *</label>
                         <input
                           type="number"
                           name="price"
@@ -814,7 +814,7 @@ const ProductManagement = () => {
                             </div>
                             <div className="variety-search-info">
                               <span className="variety-search-name">{product.name}</span>
-                              <span className="variety-search-price">${parseFloat(product.price).toFixed(2)}</span>
+                              <span className="variety-search-price">Rs.{parseFloat(product.price).toFixed(2)}</span>
                             </div>
                           </div>
                         ))}
@@ -840,7 +840,7 @@ const ProductManagement = () => {
                               </div>
                               <div className="variety-chip-info">
                                 <span className="variety-chip-name">{variety.name}</span>
-                                <span className="variety-chip-price">${parseFloat(variety.price).toFixed(2)}</span>
+                                <span className="variety-chip-price">Rs.{parseFloat(variety.price).toFixed(2)}</span>
                               </div>
                               <button
                                 type="button"

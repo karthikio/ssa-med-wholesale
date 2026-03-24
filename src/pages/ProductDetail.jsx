@@ -524,7 +524,7 @@ const ProductDetail = () => {
                 <Truck size={20} />
                 <div>
                   <strong>Free Shipping</strong>
-                  <p>On orders over $300</p>
+                  <p>On orders over Rs 10000</p>
                 </div>
               </div>
               <div className="feature-item-detail">

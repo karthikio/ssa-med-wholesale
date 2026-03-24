@@ -19,8 +19,8 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
       return;
     }
 
-    if (!/^\d{4}$/.test(postcode.trim())) {
-      setError('Postcode must be 4 digits');
+    if (!/^[1-9][0-9]{5}$/.test(postcode.trim())) {
+      setError('Postcode must be a 6-digit Indian PIN code');
       return;
     }
 
@@ -55,7 +55,7 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
         coordinates: coords,
         message: available
           ? `Great! We deliver to your area (${distance} KM away)`
-          : `Sorry, we don't deliver to your area (${distance} KM away). We only deliver within 100 KM of Point Cook.`
+          : `Sorry, we don't deliver to your area (${distance} KM away). We only deliver within 100 KM of Madurai.`
       };
 
       setResult(resultData);
@@ -99,7 +99,7 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
         coordinates: coords,
         message: available
           ? `Great! We deliver to your area (${distance} KM away)`
-          : `Sorry, we don't deliver to your area (${distance} KM away). We only deliver within 100 KM of Point Cook.`
+          : `Sorry, we don't deliver to your area (${distance} KM away). We only deliver within 100 KM of Madurai.`
       };
 
       setResult(resultData);
@@ -141,7 +141,7 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
             <div className="postcode-input-wrapper">
               <input
                 type="text"
-                placeholder="e.g., 3029"
+                placeholder="e.g., 600001"
                 value={postcode}
                 onChange={(e) => {
                   setPostcode(e.target.value);
@@ -149,7 +149,7 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
                   setResult(null);
                 }}
                 onKeyPress={handleKeyPress}
-                maxLength="4"
+                maxLength="6"
                 disabled={checking}
                 autoFocus
               />
@@ -210,7 +210,7 @@ const LocationModal = ({ isOpen, onClose, onLocationConfirmed }) => {
         <div className="location-modal-footer">
           <p className="delivery-info">
             <MapPin size={16} />
-            We deliver within 100 KM of Point Cook
+            We deliver within 100 KM of Madurai
           </p>
         </div>
       </div>

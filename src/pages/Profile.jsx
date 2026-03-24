@@ -438,7 +438,7 @@ const Profile = () => {
                         className={addressErrors.state ? 'error' : ''}
                       >
                         <option value="">Select State</option>
-                        <option value="VIC">Victoria</option>
+                        <option value="VIC">Tamil Nadu</option>
                       </select>
                       {addressErrors.state && <span className="error-message">{addressErrors.state}</span>}
                     </div>
